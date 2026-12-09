@@ -348,7 +348,7 @@ details.employee-admin .details-body{padding:0 18px 18px}
  .approval-sign{max-width:55px;max-height:23px}
 }
 
-@page{size:A4 landscape;margin:5mm}
+@page{size:A4 landscape;margin:7mm}
 
 @media print{
  html,body{
@@ -357,7 +357,9 @@ details.employee-admin .details-body{padding:0 18px 18px}
   padding:0!important;
   width:100%!important;
   font-family:Tahoma,Arial,sans-serif!important;
-  color:#111!important
+  color:#111!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important
  }
  body *{visibility:hidden!important}
  #reportSection,#reportSection *{visibility:visible!important}
@@ -383,10 +385,11 @@ details.employee-admin .details-body{padding:0 18px 18px}
   width:100%!important;
   margin:0!important;
   padding:0!important;
-  font-size:8px!important;
-  line-height:1.05!important;
+  font-size:13px!important;
+  line-height:1.3!important;
   color:#111!important;
-  zoom:.88!important
+  zoom:1!important;
+  transform:none!important
  }
  #reportContent .report-page{
   display:block!important;
@@ -405,48 +408,47 @@ details.employee-admin .details-body{padding:0 18px 18px}
   page-break-after:auto!important
  }
  #reportContent .report-page-heading{
-  margin:0 0 3px!important;
-  padding:2px 0 4px!important;
-  border-bottom:2px solid #21865a!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important
+  margin:0 0 7px!important;
+  padding:3px 0 7px!important;
+  border-bottom:2px solid #21865a!important
  }
  #reportContent .report-heading-ministry{
-  font-size:8px!important;
-  margin-bottom:2px!important
+  font-size:13px!important;
+  font-weight:700!important;
+  margin-bottom:4px!important
  }
  #reportContent .report-heading-icon{
-  width:24px!important;
-  height:24px!important;
-  min-width:24px!important;
-  font-size:14px!important;
-  border-radius:5px!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  font-size:20px!important;
+  border-radius:7px!important
  }
  #reportContent .report-heading-text h2{
-  font-size:13px!important;
+  font-size:19px!important;
+  line-height:1.3!important;
   margin:0!important;
   text-align:center!important
  }
  #reportContent .report-heading-text p{
-  font-size:9px!important;
+  font-size:15px!important;
+  line-height:1.3!important;
   margin:0!important
  }
  #reportContent h2{
-  font-size:14px!important;
-  margin:0 0 2px!important;
+  font-size:19px!important;
+  margin:0 0 4px!important;
   text-align:center!important
  }
  #reportContent p{
-  margin:1px 0!important;
-  line-height:1.1!important;
-  font-size:8px!important
+  margin:3px 0!important;
+  line-height:1.3!important;
+  font-size:14px!important
  }
  #reportContent hr{
   border:0!important;
   border-top:1px solid #999!important;
-  margin:3px 0!important
+  margin:5px 0!important
  }
  #reportContent .tablewrap{
   overflow:visible!important;
@@ -458,22 +460,23 @@ details.employee-admin .details-body{padding:0 18px 18px}
   width:100%!important;
   table-layout:fixed!important;
   border-collapse:collapse!important;
-  margin:2px 0 0!important;
-  font-size:7.5px!important
+  margin:4px 0 0!important;
+  font-size:13px!important
  }
  #reportContent th,#reportContent td{
-  border:1px solid #888!important;
-  padding:1px 2px!important;
+  border:1px solid #555!important;
+  padding:5px 4px!important;
   text-align:center!important;
   vertical-align:middle!important;
-  line-height:1.05!important;
-  overflow-wrap:anywhere!important
+  line-height:1.3!important;
+  overflow-wrap:anywhere!important;
+  font-size:13px!important
  }
  #reportContent th{
   background:#eaf2ec!important;
   color:#155c3c!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important
+  font-size:14px!important;
+  font-weight:700!important
  }
  #reportContent thead{display:table-header-group!important}
  #reportContent tr{
@@ -481,68 +484,82 @@ details.employee-admin .details-body{padding:0 18px 18px}
   page-break-inside:avoid!important
  }
 
- /* تكبير صور التوقيعات وتحسين وضوحها في التقرير */
+ /* توقيع الموظف: مساحة أكبر ووضوح أفضل */
  #reportContent .report-signature{
-  max-width:60px!important;
-  max-height:25px!important;
   width:auto!important;
   height:auto!important;
+  max-width:125px!important;
+  max-height:48px!important;
+  min-height:30px!important;
   object-fit:contain!important;
-  image-rendering:auto!important
+  image-rendering:high-quality!important
  }
+ /* توقيعا المدير ومعد التقرير */
  #reportContent .approval-sign{
-  max-width:110px!important;
-  max-height:42px!important;
   width:auto!important;
   height:auto!important;
+  max-width:180px!important;
+  max-height:68px!important;
+  min-height:42px!important;
   object-fit:contain!important;
-  image-rendering:auto!important
+  image-rendering:high-quality!important
  }
-
  #reportContent .report-summary{
-  gap:3px 9px!important;
-  margin:3px 0!important;
-  padding:3px 5px!important
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:7px 15px!important;
+  margin:7px 0!important;
+  padding:7px 9px!important;
+  border:1px solid #aaa!important;
+  line-height:1.4!important
  }
- /* حجم بيان التقرير */
- #reportContent .report-summary span{font-size:15px!important}
+ #reportContent .report-summary span,
+ #reportContent .report-summary strong{
+  font-size:16px!important;
+  line-height:1.4!important
+ }
  #reportContent .report-page-subheading{
-  font-size:11px!important;
-  margin:0 0 2px!important;
-  padding-bottom:2px!important
+  font-size:15px!important;
+  font-weight:700!important;
+  margin:0 0 6px!important;
+  padding-bottom:5px!important
  }
  #reportContent .report-approvals{
   display:grid!important;
   grid-template-columns:1fr 1fr!important;
-  gap:6px!important;
-  margin-top:5px!important;
-  padding-top:4px!important;
-  border-top:1px solid #999!important
+  gap:12px!important;
+  margin-top:10px!important;
+  padding-top:8px!important;
+  border-top:1px solid #777!important
  }
  #reportContent .approval-box{
-  border:1px solid #999!important;
-  border-radius:3px!important;
-  padding:5px 7px!important;
-  min-height:48px!important
+  border:1px solid #777!important;
+  border-radius:4px!important;
+  padding:9px 12px!important;
+  min-height:92px!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important
  }
- /* حجم خط عناوين الاعتماد */
  #reportContent .approval-box h4{
-  font-size:16px!important;
-  margin:0 0 3px!important
+  font-size:17px!important;
+  line-height:1.4!important;
+  margin:0 0 7px!important
  }
- /* حجم خط الأسماء وعبارة التوقيع */
+ #reportContent .approval-line{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  margin:4px 0!important
+ }
  #reportContent .approval-line,
  #reportContent .approval-name,
  #reportContent .approval-sign-label{
-  font-size:16px!important;
-  line-height:1.25!important
- }
- #reportContent .approval-line{
-  gap:5px!important;
-  margin:2px 0!important
+  font-size:17px!important;
+  line-height:1.5!important
  }
  #reportContent header,footer,button{display:none!important}
-}
+} 
 </style>
 </head>
 
@@ -1190,7 +1207,7 @@ async function showReport(circularId,scroll=true){
    </div>
   </div>
  </div>`;
- let first=rows.slice(0,22),second=rows.slice(22);
+ let first=rows.slice(0,15),second=rows.slice(15);
  let th=`<div class="tablewrap"><table><thead><tr><th style="width:22%">اسم الموظف</th><th style="width:18%">المسمى الوظيفي</th><th style="width:15%">حالة الإقرار</th><th style="width:25%">تاريخ الإقرار</th><th style="width:20%">التوقيع الإلكتروني</th></tr></thead><tbody>`;
  let end="</tbody></table></div>";
  let heading=`
