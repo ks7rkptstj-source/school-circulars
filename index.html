@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -25,8 +26,6 @@ body{
  color:var(--ink);
  line-height:1.7
 }
-
-/* الترويسة المعتمدة */
 .site-header{
  background:linear-gradient(115deg,#145b3b 0%,#21865a 48%,#267bb5 100%);
  color:#fff;
@@ -35,10 +34,7 @@ body{
  box-shadow:0 3px 12px #00000012;
  text-align:center
 }
-.header-inner{
- max-width:1100px;
- margin:auto
-}
+.header-inner{max-width:1100px;margin:auto}
 .header-ministry{
  display:flex;
  justify-content:center;
@@ -253,7 +249,6 @@ footer{text-align:center;color:#66766b;padding:18px;font-size:13px}
 .approval-editor canvas{height:110px}
 .report-page{width:100%}
 
-/* ترويسة التقرير المطبوعة */
 .report-page-heading{
  text-align:center;
  margin:0 0 5px;
@@ -471,11 +466,7 @@ details.employee-admin .details-body{padding:0 18px 18px}
   line-height:1.3!important;
   overflow-wrap:anywhere!important
  }
- /* بيانات الموظفين داخل الجدول */
- #reportContent td{
-  font-size:10px!important
- }
- /* رؤوس الجدول */
+ #reportContent td{font-size:10px!important}
  #reportContent th{
   background:#eaf2ec!important;
   color:#155c3c!important;
@@ -528,36 +519,45 @@ details.employee-admin .details-body{padding:0 18px 18px}
   margin:0 0 6px!important;
   padding-bottom:5px!important
  }
+
+ /* اعتماد بدون مربعات لتوفير مساحة الطباعة */
  #reportContent .report-approvals{
   display:grid!important;
   grid-template-columns:1fr 1fr!important;
   gap:12px!important;
-  margin-top:10px!important;
-  padding-top:8px!important;
-  border-top:1px solid #777!important
- }
- #reportContent .approval-box{
-  border:1px solid #777!important;
-  border-radius:4px!important;
-  padding:9px 12px!important;
-  min-height:92px!important;
+  margin-top:6px!important;
+  padding-top:5px!important;
+  border-top:1px solid #777!important;
   break-inside:avoid!important;
   page-break-inside:avoid!important
  }
- /* عنوان الاعتماد */
+ #reportContent .approval-box{
+  border:none!important;
+  outline:none!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  border-radius:0!important;
+  padding:2px 4px!important;
+  margin:0!important;
+  min-height:0!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+  text-align:center!important
+ }
  #reportContent .approval-box h4{
   font-size:12px!important;
   line-height:1.4!important;
-  margin:0 0 7px!important
+  margin:0 0 4px!important;
+  color:#176b45!important
  }
  #reportContent .approval-line{
   display:flex!important;
   align-items:center!important;
+  justify-content:center!important;
   flex-wrap:wrap!important;
   gap:8px!important;
-  margin:4px 0!important
+  margin:3px 0!important
  }
- /* أسماء المعتمدين وعبارة التوقيع */
  #reportContent .approval-line,
  #reportContent .approval-name,
  #reportContent .approval-sign-label{
@@ -571,7 +571,6 @@ details.employee-admin .details-body{padding:0 18px 18px}
 
 <body>
 
-<!-- الترويسة الرئيسية المعتمدة -->
 <header class="site-header">
  <div class="header-inner">
   <div class="header-ministry">
@@ -802,7 +801,6 @@ function hide(id){$(id).classList.add("hidden")}
 function msg(id,text,error=false){$(id).innerHTML='<div class="msg '+(error?'error':'')+'">'+escapeHTML(text)+'</div>'}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-/* تنسيق التاريخ بالأرقام بدل اسم الشهر */
 function numericHijriDate(v){
  if(!v)return"—";
  let d=new Date(v);
